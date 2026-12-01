@@ -1,4 +1,6 @@
 # Delhi Air Quality Forecasting (CPCB 2010–2026)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/majorcracked/delhi-pollution)
+
 
 Modular PyTorch & CUDA AMP pipeline for next-hour (`t+1`) multi-target forecasting of the six criteria air pollutants (`PM2.5`, `PM10`, `NO2`, `SO2`, `CO`, `Ozone`) across the 10 long-running CPCB/DPCC Delhi monitoring stations (`2010–2026`). Compares **Baseline LSTM**, **Baseline LSTM-CNN**, **GA-LSTM**, and **GA-LSTM-CNN** on a strict out-of-time `2025–2026` test split.
 
