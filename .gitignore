@@ -4,7 +4,3 @@ __pycache__/
 dataset/20*/
 dataset/_download_log.csv
 checkpoints/
-.gsd/
-.agent/
-.agents/
-.gemini/
