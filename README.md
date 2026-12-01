@@ -138,3 +138,29 @@ Executes all `62` unit and integration tests across Phases 1–4 (`test_loader`,
 
 ### Residual & Predicted-vs-Actual Diagnostics
 ![Residual Diagnostics](results/residual_diagnostics.png)
+
+---
+
+## Pretrained Model Weights (Release `v2.0`)
+
+Pretrained weights (`~32 MB` total) are distributed via GitHub Releases (`v2.0`) to keep the repository lightweight. Download the release assets and place them at:
+
+- `checkpoints/baseline_lstm_best.pt` (`2.69 MB`)
+- `checkpoints/baseline_lstm_cnn_best.pt` (`2.94 MB`)
+- `checkpoints/ga_lstm_best.pt` (`9.87 MB`)
+- `checkpoints/ga_lstm_cnn_best.pt` (`16.44 MB`)
+- `checkpoints/baseline_training_summary.json`
+- `checkpoints/ga_training_summary.json`
+- `checkpoints/preprocessing/scalers.json`
+
+Quick checkpoint loading example:
+
+```python
+import torch
+from src.data.scaler import SplitScaler
+from src.train import load_checkpoint
+
+model, ckpt = load_checkpoint("checkpoints/baseline_lstm_cnn_best.pt", map_location="cpu")
+scaler = SplitScaler.load("checkpoints/preprocessing/scalers.json")
+model.eval()
+```
