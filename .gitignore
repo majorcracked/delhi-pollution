@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+dataset/20*/
+dataset/_download_log.csv
+checkpoints/
+.gsd/
+.agent/
+.agents/
+.gemini/

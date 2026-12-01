@@ -1,0 +1,486 @@
+{
+  "split": {
+    "name": "test",
+    "years": [
+      2025,
+      2026
+    ],
+    "start_ts": "2025-01-01 00:00:00"
+  },
+  "metrics_config": {
+    "mape_threshold": 0.1,
+    "mape_unit": "percent",
+    "masked_only": true
+  },
+  "target_columns": [
+    "PM2.5 (µg/m³)",
+    "PM10 (µg/m³)",
+    "NO2 (µg/m³)",
+    "SO2 (µg/m³)",
+    "CO (mg/m³)",
+    "Ozone (µg/m³)"
+  ],
+  "models": {
+    "baseline_lstm": {
+      "model_key": "baseline_lstm",
+      "model_name": "Baseline LSTM",
+      "model_type": "lstm",
+      "checkpoint_path": "checkpoints\\baseline_lstm_best.pt",
+      "seq_len": 24,
+      "min_input_obs_ratio": 0.25,
+      "model_config": {
+        "model_type": "lstm",
+        "input_dim": 67,
+        "output_dim": 6,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "dropout": 0.2
+      },
+      "train_config": {
+        "epochs": 20,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "patience": 5,
+        "lr_patience": null,
+        "min_delta": 1e-05,
+        "max_grad_norm": 1.0,
+        "use_amp": true,
+        "seed": 42,
+        "max_train_batches": null,
+        "max_val_batches": null,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-05,
+        "loss_type": "huber",
+        "huber_beta": 0.5,
+        "target_mode": "residual",
+        "seq_len": 24,
+        "batch_size": 256,
+        "val_batch_size": 512,
+        "min_input_obs_ratio": 0.25
+      },
+      "best_epoch": 9,
+      "best_val_loss": 0.05940321897758954,
+      "best_val_mse": 0.08569959612754191,
+      "target_mode": "residual",
+      "loss_type": "huber",
+      "standardized_test_mse": 0.08278917651413532,
+      "overall_metrics": {
+        "rmse": 14.818384376925508,
+        "mae": 8.349563921334035,
+        "r2": 0.8800438161829639,
+        "mape": 22.961913742968523,
+        "total_observed_entries": 871360,
+        "total_mape_valid_entries": 856795
+      },
+      "per_pollutant_metrics": {
+        "PM2.5 (µg/m³)": {
+          "rmse": 22.041946022781623,
+          "mae": 12.836973433732163,
+          "r2": 0.9188885598289219,
+          "mape": 26.911760750701276,
+          "n_obs": 142833,
+          "n_mape_valid": 142724
+        },
+        "PM10 (µg/m³)": {
+          "rmse": 42.41981155371117,
+          "mae": 24.60776055635879,
+          "r2": 0.8825426504754723,
+          "mape": 18.716390527199575,
+          "n_obs": 142612,
+          "n_mape_valid": 142599
+        },
+        "NO2 (µg/m³)": {
+          "rmse": 9.9101143836023,
+          "mae": 5.646001414312331,
+          "r2": 0.8830066845178369,
+          "mape": 19.216259695123117,
+          "n_obs": 146993,
+          "n_mape_valid": 146921
+        },
+        "SO2 (µg/m³)": {
+          "rmse": 5.177222026468735,
+          "mae": 2.5794222578585844,
+          "r2": 0.875876500027599,
+          "mape": 26.823224778061554,
+          "n_obs": 144023,
+          "n_mape_valid": 143932
+        },
+        "CO (mg/m³)": {
+          "rmse": 0.3654191421849054,
+          "mae": 0.1896703562414067,
+          "r2": 0.8515824819258704,
+          "mape": 19.756946265349104,
+          "n_obs": 148030,
+          "n_mape_valid": 133861
+        },
+        "Ozone (µg/m³)": {
+          "rmse": 8.995793132804296,
+          "mae": 4.237555509500938,
+          "r2": 0.868366020322083,
+          "mape": 26.34690044137651,
+          "n_obs": 146869,
+          "n_mape_valid": 146758
+        }
+      },
+      "num_test_windows": 149467,
+      "inference_time_s": 1.3087579999992158,
+      "device": "cuda",
+      "amp_enabled": true
+    },
+    "baseline_lstm_cnn": {
+      "model_key": "baseline_lstm_cnn",
+      "model_name": "Baseline LSTM-CNN",
+      "model_type": "lstm_cnn",
+      "checkpoint_path": "checkpoints\\baseline_lstm_cnn_best.pt",
+      "seq_len": 24,
+      "min_input_obs_ratio": 0.25,
+      "model_config": {
+        "model_type": "lstm_cnn",
+        "input_dim": 67,
+        "output_dim": 6,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "conv_filters": 64,
+        "kernel_size": 3,
+        "skip_connection": true
+      },
+      "train_config": {
+        "epochs": 20,
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "patience": 5,
+        "lr_patience": null,
+        "min_delta": 1e-05,
+        "max_grad_norm": 1.0,
+        "use_amp": true,
+        "seed": 42,
+        "max_train_batches": null,
+        "max_val_batches": null,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-05,
+        "loss_type": "huber",
+        "huber_beta": 0.5,
+        "target_mode": "residual",
+        "seq_len": 24,
+        "batch_size": 256,
+        "val_batch_size": 512,
+        "min_input_obs_ratio": 0.25
+      },
+      "best_epoch": 16,
+      "best_val_loss": 0.05845086881382698,
+      "best_val_mse": 0.08498828871461149,
+      "target_mode": "residual",
+      "loss_type": "huber",
+      "standardized_test_mse": 0.08080414077688157,
+      "overall_metrics": {
+        "rmse": 14.760991962513224,
+        "mae": 8.36666834379839,
+        "r2": 0.8824919575133966,
+        "mape": 23.56581472381934,
+        "total_observed_entries": 871360,
+        "total_mape_valid_entries": 856795
+      },
+      "per_pollutant_metrics": {
+        "PM2.5 (µg/m³)": {
+          "rmse": 22.136812131146478,
+          "mae": 12.922219505517575,
+          "r2": 0.9181888679511678,
+          "mape": 27.15665310089538,
+          "n_obs": 142833,
+          "n_mape_valid": 142724
+        },
+        "PM10 (µg/m³)": {
+          "rmse": 42.1355606803422,
+          "mae": 24.737060990530296,
+          "r2": 0.884111516074956,
+          "mape": 21.251962504852457,
+          "n_obs": 142612,
+          "n_mape_valid": 142599
+        },
+        "NO2 (µg/m³)": {
+          "rmse": 9.896481641560246,
+          "mae": 5.66307320971442,
+          "r2": 0.8833283443086568,
+          "mape": 19.927837388788262,
+          "n_obs": 146993,
+          "n_mape_valid": 146921
+        },
+        "SO2 (µg/m³)": {
+          "rmse": 5.07276243163066,
+          "mae": 2.4869025983796056,
+          "r2": 0.8808347906263274,
+          "mape": 26.282244264151615,
+          "n_obs": 144023,
+          "n_mape_valid": 143932
+        },
+        "CO (mg/m³)": {
+          "rmse": 0.3557576186482239,
+          "mae": 0.19017250240110814,
+          "r2": 0.8593269200999953,
+          "mape": 19.435104116938675,
+          "n_obs": 148030,
+          "n_mape_valid": 133861
+        },
+        "Ozone (µg/m³)": {
+          "rmse": 8.968577271751524,
+          "mae": 4.200581256247325,
+          "r2": 0.8691613060192769,
+          "mape": 27.34108696728965,
+          "n_obs": 146869,
+          "n_mape_valid": 146758
+        }
+      },
+      "num_test_windows": 149467,
+      "inference_time_s": 1.8051971000022604,
+      "device": "cuda",
+      "amp_enabled": true
+    },
+    "ga_lstm": {
+      "model_key": "ga_lstm",
+      "model_name": "GA-LSTM",
+      "model_type": "lstm",
+      "checkpoint_path": "checkpoints\\ga_lstm_best.pt",
+      "seq_len": 24,
+      "min_input_obs_ratio": 0.25,
+      "model_config": {
+        "model_type": "lstm",
+        "input_dim": 67,
+        "output_dim": 6,
+        "hidden_size": 256,
+        "num_layers": 2,
+        "dropout": 0.15
+      },
+      "train_config": {
+        "epochs": 20,
+        "lr": 0.0015,
+        "weight_decay": 0.001,
+        "patience": 5,
+        "lr_patience": null,
+        "min_delta": 1e-05,
+        "max_grad_norm": 1.0,
+        "use_amp": true,
+        "seed": 42,
+        "max_train_batches": null,
+        "max_val_batches": null,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-05,
+        "loss_type": "huber",
+        "huber_beta": 0.5,
+        "target_mode": "residual",
+        "seq_len": 24,
+        "batch_size": 256,
+        "val_batch_size": 512,
+        "min_input_obs_ratio": 0.25,
+        "num_workers": 0,
+        "ga_chromosome": {
+          "model_type": "lstm",
+          "seq_len": 24,
+          "hidden_size": 256,
+          "num_layers": 2,
+          "conv_filters": null,
+          "kernel_size": null,
+          "dropout": 0.15,
+          "lr": 0.0015
+        },
+        "ga_proxy_val_loss": 0.06275714003570218
+      },
+      "best_epoch": 5,
+      "best_val_loss": 0.05914267562840041,
+      "best_val_mse": 0.08550390061756853,
+      "target_mode": "residual",
+      "loss_type": "huber",
+      "standardized_test_mse": 0.08108707096458154,
+      "overall_metrics": {
+        "rmse": 14.861510068368284,
+        "mae": 8.379442076786304,
+        "r2": 0.8818643655724948,
+        "mape": 23.41216828872939,
+        "total_observed_entries": 871360,
+        "total_mape_valid_entries": 856795
+      },
+      "per_pollutant_metrics": {
+        "PM2.5 (µg/m³)": {
+          "rmse": 22.210552843027266,
+          "mae": 12.792319428476485,
+          "r2": 0.9176429122701344,
+          "mape": 26.11565489969529,
+          "n_obs": 142833,
+          "n_mape_valid": 142724
+        },
+        "PM10 (µg/m³)": {
+          "rmse": 42.53192820044201,
+          "mae": 24.738845969692232,
+          "r2": 0.8819209444102509,
+          "mape": 20.642733661428895,
+          "n_obs": 142612,
+          "n_mape_valid": 142599
+        },
+        "NO2 (µg/m³)": {
+          "rmse": 9.981393824009801,
+          "mae": 5.73022692678419,
+          "r2": 0.8813176609516882,
+          "mape": 19.448009802557657,
+          "n_obs": 146993,
+          "n_mape_valid": 146921
+        },
+        "SO2 (µg/m³)": {
+          "rmse": 5.058215590679712,
+          "mae": 2.4892839596960386,
+          "r2": 0.8815172558034905,
+          "mape": 27.376419040416778,
+          "n_obs": 144023,
+          "n_mape_valid": 143932
+        },
+        "CO (mg/m³)": {
+          "rmse": 0.35294472452137143,
+          "mae": 0.18533943744315526,
+          "r2": 0.8615426653765808,
+          "mape": 19.045032383727673,
+          "n_obs": 148030,
+          "n_mape_valid": 133861
+        },
+        "Ozone (µg/m³)": {
+          "rmse": 9.034025227529563,
+          "mae": 4.3406367386257285,
+          "r2": 0.8672447546228244,
+          "mape": 27.845159944550048,
+          "n_obs": 146869,
+          "n_mape_valid": 146758
+        }
+      },
+      "num_test_windows": 149467,
+      "inference_time_s": 1.4303645999971195,
+      "device": "cuda",
+      "amp_enabled": true
+    },
+    "ga_lstm_cnn": {
+      "model_key": "ga_lstm_cnn",
+      "model_name": "GA-LSTM-CNN",
+      "model_type": "lstm_cnn",
+      "checkpoint_path": "checkpoints\\ga_lstm_cnn_best.pt",
+      "seq_len": 48,
+      "min_input_obs_ratio": 0.25,
+      "model_config": {
+        "model_type": "lstm_cnn",
+        "input_dim": 67,
+        "output_dim": 6,
+        "hidden_size": 256,
+        "num_layers": 3,
+        "dropout": 0.2,
+        "conv_filters": 64,
+        "kernel_size": 7,
+        "skip_connection": true
+      },
+      "train_config": {
+        "epochs": 20,
+        "lr": 0.0015,
+        "weight_decay": 0.001,
+        "patience": 5,
+        "lr_patience": null,
+        "min_delta": 1e-05,
+        "max_grad_norm": 1.0,
+        "use_amp": true,
+        "seed": 42,
+        "max_train_batches": null,
+        "max_val_batches": null,
+        "scheduler": "CosineAnnealingLR",
+        "eta_min": 1e-05,
+        "loss_type": "huber",
+        "huber_beta": 0.5,
+        "target_mode": "residual",
+        "seq_len": 48,
+        "batch_size": 256,
+        "val_batch_size": 512,
+        "min_input_obs_ratio": 0.25,
+        "num_workers": 0,
+        "ga_chromosome": {
+          "model_type": "lstm_cnn",
+          "seq_len": 48,
+          "hidden_size": 256,
+          "num_layers": 3,
+          "conv_filters": 64,
+          "kernel_size": 7,
+          "dropout": 0.2,
+          "lr": 0.0015
+        },
+        "ga_proxy_val_loss": 0.06400472390705295
+      },
+      "best_epoch": 11,
+      "best_val_loss": 0.05935645395786248,
+      "best_val_mse": 0.08572129261376482,
+      "target_mode": "residual",
+      "loss_type": "huber",
+      "standardized_test_mse": 0.08149383536829274,
+      "overall_metrics": {
+        "rmse": 14.885514084390499,
+        "mae": 8.52066886710447,
+        "r2": 0.8817759571905198,
+        "mape": 24.751276463862226,
+        "total_observed_entries": 869641,
+        "total_mape_valid_entries": 855076
+      },
+      "per_pollutant_metrics": {
+        "PM2.5 (µg/m³)": {
+          "rmse": 22.308859617022783,
+          "mae": 13.210679375577001,
+          "r2": 0.9168351378958269,
+          "mape": 28.243886601967837,
+          "n_obs": 142551,
+          "n_mape_valid": 142442
+        },
+        "PM10 (µg/m³)": {
+          "rmse": 42.51127904783729,
+          "mae": 25.024977997096777,
+          "r2": 0.8820393192095517,
+          "mape": 21.350688720942195,
+          "n_obs": 142322,
+          "n_mape_valid": 142309
+        },
+        "NO2 (µg/m³)": {
+          "rmse": 9.946071520311488,
+          "mae": 5.786770753393787,
+          "r2": 0.8822448623207437,
+          "mape": 20.82809228823844,
+          "n_obs": 146703,
+          "n_mape_valid": 146631
+        },
+        "SO2 (µg/m³)": {
+          "rmse": 5.096214532054697,
+          "mae": 2.531781872250933,
+          "r2": 0.879607974139061,
+          "mape": 26.744944320968262,
+          "n_obs": 143747,
+          "n_mape_valid": 143656
+        },
+        "CO (mg/m³)": {
+          "rmse": 0.3491908196924344,
+          "mae": 0.19570971466430692,
+          "r2": 0.8645210689212605,
+          "mape": 20.84282331113137,
+          "n_obs": 147739,
+          "n_mape_valid": 133570
+        },
+        "Ozone (µg/m³)": {
+          "rmse": 9.101468969424271,
+          "mae": 4.374093489644016,
+          "r2": 0.8654073806566756,
+          "mape": 30.49722353992525,
+          "n_obs": 146579,
+          "n_mape_valid": 146468
+        }
+      },
+      "num_test_windows": 149177,
+      "inference_time_s": 2.6033067000025767,
+      "device": "cuda",
+      "amp_enabled": true
+    }
+  },
+  "plot_paths": {
+    "timeseries_predictions": "results\\timeseries_predictions.png",
+    "model_comparison_metrics": "results\\model_comparison_metrics.png",
+    "per_pollutant_comparison": "results\\per_pollutant_comparison.png",
+    "residual_diagnostics": "results\\residual_diagnostics.png",
+    "ga_convergence": "results\\ga_convergence.png"
+  }
+}
